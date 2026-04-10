@@ -1,0 +1,19 @@
+{
+  "id": "openclaw-research-plugin",
+  "name": "openclaw-research-plugin",
+  "version": "0.1.0",
+  "displayName": "Automated Research & Paper Writer",
+  "description": "An automated pipeline for computer science research, experiment orchestration, and LaTeX paper generation.",
+  "main": "dist/src/index.js",
+  "author": "xsuper",
+  "keywords": ["research", "latex", "experiment", "automation"],
+  "openclawVersion": ">=2026.4.0",
+  "configSchema": {},
+  "permissions": [
+    "filesystem:read",
+    "filesystem:write",
+    "shell:execute",
+    "network:http"
+  ],
+  "entrypoint": "src/plugin/register.ts"
+}

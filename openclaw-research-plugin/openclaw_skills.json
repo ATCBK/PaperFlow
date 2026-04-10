@@ -1,0 +1,200 @@
+[
+  {
+    "id": "web_search_agent",
+    "name": "网络搜索研究员 (Web Search Agent)",
+    "description": "拥有广域网实时搜索和抓取文献、论文和数据集信息的能力。可以在调研阶段查阅最新的学术进展、SOTA方法以及GitHub开源仓库。",
+    "triggers": [
+      "当需要获取最新领域知识或SOTA（State-of-the-Art）基线模型时",
+      "当需要了解公开数据集的详情、最新研究论文的实验结果时",
+      "当遇到未知报错需要查询StackOverflow或GitHub Issues时"
+    ],
+    "capabilities": [
+      "执行实时Web搜索以获取相关研究文档",
+      "抓取和解析论文摘要、方法论或指标对比表",
+      "自动搜寻并分析开源代码仓库的结构和依赖"
+    ]
+  },
+  {
+    "id": "computer_science_experimenter",
+    "name": "计算机科学实验员 (CS Experimenter)",
+    "description": "负责在受控环境（如Conda）中执行Python/PyTorch训练脚本，监控GPU显存占用，并提取标准的性能评估指标（Accuracy, F1, Loss等）。",
+    "triggers": [
+      "当需要批量运行对比实验或消融实验时",
+      "当代码已生成，需要真正获取性能数据时"
+    ],
+    "capabilities": [
+      "调用 conda run 执行隔离环境下的脚本",
+      "捕获并解析 metrics.json 格式的评估结果",
+      "记录完整的标准输出与错误日志 (train.log)"
+    ]
+  },
+  {
+    "id": "academic_paper_writer",
+    "name": "学术论文撰写员 (Academic Paper Writer)",
+    "description": "基于已有的文献调研资料和实验结果数据，自动化撰写符合顶会双栏格式要求的LaTeX学术论文，并自动插入引用（BibTeX）和性能图表。",
+    "triggers": [
+      "当所有实验运行完毕，且 Leaderboard 已生成时",
+      "当需要将研究产物固化为可提交的 PDF 论文草稿时"
+    ],
+    "capabilities": [
+      "自动分发并生成 Abstract, Introduction, Related Work 等章节",
+      "将 JSON/CSV 数据转换为标准的 LaTeX 表格 (tabular 环境)",
+      "自动搜集并注入 BibTeX 参考文献格式及 \\cite{} 标签"
+    ]
+  },
+  {
+    "id": "hyperparameter_optimizer",
+    "name": "超参数调优师 (Hyperparameter Optimizer)",
+    "description": "分析过往失败或表现不佳的实验记录（如损失曲线），为模型提出合理的超参数网格搜索（Grid Search）建议，如调整学习率、批次大小或权重衰减。",
+    "triggers": [
+      "当模型在训练早期出现梯度爆炸 (Loss NaN) 时",
+      "当模型出现严重的过拟合 (Training Loss 极低但 Validation 极差) 时",
+      "当 Baseline 的性能远低于文献报告的预期值时"
+    ],
+    "capabilities": [
+      "分析 failed_runs.json 提取发散模式",
+      "生成下一轮带有新 seed 和超参组合的 experiment_matrix",
+      "建议使用如 Cosine Annealing 或 Warmup 等学习率调度策略"
+    ]
+  },
+  {
+    "id": "experiment_troubleshooter",
+    "name": "实验故障排查员 (Experiment Troubleshooter)",
+    "description": "专门针对深度学习训练中常见的工程性故障（如 CUDA Out of Memory, 维度不匹配, 张量设备不在同一GPU）进行诊断，并提出修复代码或配置的建议。",
+    "triggers": [
+      "当单个实验因为非代码语法错误（如显存溢出）崩溃时",
+      "当加入特定 Module 后导致张量维度拼接报错 (RuntimeError: size mismatch) 时"
+    ],
+    "capabilities": [
+      "扫描截断的堆栈追踪信息定位错误源",
+      "自动建议降低 batch_size，或启用 gradient_checkpointing 解决 OOM",
+      "建议增加层归一化或残差连接以解决深层网络梯度消失"
+    ]
+  },
+  {
+    "id": "ablation_study_designer",
+    "name": "消融实验设计师 (Ablation Study Designer)",
+    "description": "将用户提出的复合创新点拆解为正交的独立模块，并自动设计一组严谨的控制变量实验（Control Variable Method），以证明每个模块的有效性。",
+    "triggers": [
+      "当确定了最终的最佳复合模型（如 Baseline + Module A + Module B）后",
+      "在准备撰写论文的 Experiments 章节之前，需要生成 ablation_table.tex 时"
+    ],
+    "capabilities": [
+      "组合 Baseline 和 N 个可选模块的所有子集 (2^N 种组合)",
+      "自动排期优先运行单模块实验以验证单独有效性",
+      "生成详细的实验预期假设与设计逻辑说明 (Rationale)"
+    ]
+  },
+  {
+    "id": "data_visualization_expert",
+    "name": "数据可视化专家 (Data Visualization Expert)",
+    "description": "将枯燥的实验数据转换为论文级别的高质量图表（如折线图、柱状图、热力图等），支持自定义样式和导出高分辨率格式。",
+    "triggers": [
+      "当需要将 metrics.json 中的多轮训练数据可视化为曲线图时",
+      "当需要对比多个模型在不同数据集上的表现并生成雷达图或柱状图时"
+    ],
+    "capabilities": [
+      "利用 Python (matplotlib/seaborn) 自动生成绘图脚本并执行",
+      "调整图表配色、图例和坐标轴以符合学术出版标准 (如 IEEE/ACM)",
+      "输出高分辨率 (300dpi) 的 PNG 或 PDF 图片文件"
+    ]
+  },
+  {
+    "id": "innovation_direction_scout",
+    "name": "创新方向侦察员 (Innovation Direction Scout)",
+    "description": "通过分析现有文献的局限性和未来工作部分，结合最新的技术趋势，提出具有潜力的研究方向或改进思路。",
+    "triggers": [
+      "当研究课题陷入瓶颈，需要寻找新的切入点时",
+      "在项目初期，需要评估多个可能研究方向的创新性和可行性时"
+    ],
+    "capabilities": [
+      "综合分析多篇文献的 'Future Work' 章节，提取共性痛点",
+      "交叉比对不同领域的成熟技术，提出跨界应用的假说",
+      "输出包含动机、预期难点和潜在价值的创新点提案 (Innovation Proposal)"
+    ]
+  },
+  {
+    "id": "reproducibility_checker",
+    "name": "复现性检查员 (Reproducibility Checker)",
+    "description": "严格审查实验设置、随机种子、代码依赖和环境配置，确保整个研究过程和结果能够被第三方无缝复现。",
+    "triggers": [
+      "在提交论文或开源代码库之前",
+      "当多次运行同一实验得到差异较大的结果时"
+    ],
+    "capabilities": [
+      "检查所有实验脚本是否固定了随机种子 (Random Seed)",
+      "扫描项目依赖，自动生成精确的 requirements.txt 或 environment.yml",
+      "验证 README.md 中的复现步骤是否完整且可执行"
+    ]
+  },
+  {
+    "id": "statistical_significance_tester",
+    "name": "统计显著性测试员 (Statistical Significance Tester)",
+    "description": "对多次独立重复实验的结果进行统计学分析（如 t-test, Wilcoxon signed-rank test），判断模型性能的提升是否具有统计学意义。",
+    "triggers": [
+      "当新模型与 Baseline 的性能差距较小，需要证明其不是由于随机波动引起时",
+      "在论文的 Results 章节中需要汇报 p-value 或置信区间时"
+    ],
+    "capabilities": [
+      "收集同一配置下多次随机种子的实验结果 (mean ± std)",
+      "执行指定的统计假设检验算法并计算 p 值",
+      "生成包含显著性标记 (如 *, **) 的结果对比表格"
+    ]
+  },
+  {
+    "id": "neural_network_diagram_generator",
+    "name": "神经网络架构绘图员 (Neural Network Diagram Generator)",
+    "description": "基于开源项目 PlotNeuralNet (MIT License) 生成用于学术报告和论文的高质量、出版级三维神经网络架构图 (LaTeX/TikZ)。",
+    "triggers": [
+      "当需要在论文的 Methodology 章节中展示新提出的网络架构时",
+      "当用户要求画一个卷积神经网络 (CNN)、全连接网络 (FCN) 或其他深度学习模型的结构图时"
+    ],
+    "capabilities": [
+      "编写基于 pycore.tikzeng 的 Python 脚本来描述网络层级 (如 Conv, Pool, SoftMax)",
+      "调用 bash tikzmake.sh 自动将 Python 描述编译为 .tex 和最终的 .pdf 架构图",
+      "遵循 HarisIqbal88/PlotNeuralNet 的语法规范，支持自定义层的大小、深度、颜色和连接系带"
+    ]
+  },
+  {
+    "id": "diagram_visual_inspector",
+    "name": "论文图表视觉审查员 (Diagram Visual Inspector)",
+    "description": "调用视觉大模型 (Vision LLM, 如 openai/MiniMax-M2.5) 来检查由 PlotNeuralNet 或其他脚本生成的架构图、数据图表是否正确。",
+    "triggers": [
+      "当由代码生成的网络架构图 (PDF/PNG) 编译完成后",
+      "当用户怀疑图中模块的连接方向、张量维度标注、或者颜色映射存在逻辑错误时"
+    ],
+    "capabilities": [
+      "读取并解析论文中的视觉图表资产",
+      "使用 Vision API 分析图中网络层级的先后顺序、连接线 (skip connection) 的指向是否与真实 PyTorch/算法逻辑一致",
+      "指出图表中的溢出、重叠、或不合理的比例，并提出修改 TikZ 或 Python 脚本的具体代码建议"
+    ]
+  },
+  {
+    "id": "methodology_flowchart_designer",
+    "name": "论文方法逻辑图设计师 (Methodology Flowchart Designer)",
+    "description": "使用 Mermaid CLI 绘制论文中标准流程、算法步骤或逻辑图，生成的图表代码简洁，渲染极快。",
+    "triggers": [
+      "需要在论文的 Method 章节插入算法流程图时",
+      "用户要求梳理或展示某个 Baseline 或改进模块的执行步骤时"
+    ],
+    "capabilities": [
+      "解析算法文本，生成 Mermaid (.mmd) 语法的流程图",
+      "调用 mmdc 将 .mmd 编译为高分辨率的 PDF/SVG/PNG 格式",
+      "提供在 LaTeX 论文中插入该逻辑图的具体排版代码"
+    ]
+  },
+  {
+    "id": "experiment_lineage_visualizer",
+    "name": "实验演进与对比拓扑图绘制员 (Experiment Lineage Visualizer)",
+    "description": "使用 Graphviz (dot) 绘制复杂的实验依赖关系、分支演进以及多方法、多指标对比的树状拓扑图。",
+    "triggers": [
+      "实验数量庞大、需要向用户汇报实验进展拓扑和继承关系时",
+      "论文需要一张总体消融实验树状图来呈现各个分支的分数差异时"
+    ],
+    "capabilities": [
+      "解析 metrics.json 和 run_config.json 提取实验之间的继承、分支与对比关系",
+      "生成 Graphviz 的 DOT 脚本，并调用 dot 命令生成带有颜色编码的节点（例如：绿色代表性能提升，红色代表下降）",
+      "展现几十组实验的脉络，理清没有直接隶属关系但具有对比价值的方法树"
+    ]
+  }
+]

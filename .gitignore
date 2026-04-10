@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.js
+*.js.map
+*.d.ts
+!src/**/*.js
+
+# Keep main entry points
+!dist/src/cli.js
+!dist/src/index.js
+!dist/index.js
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+*.cache
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.eggs/
+*.egg-info/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Misc
+*.zip
+*.tar.gz
+*.pdf
+!tools/*.pdf
+
+# Sensitive files
+sudo_pass.txt
+*.pem
+*.key

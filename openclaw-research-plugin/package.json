@@ -1,0 +1,50 @@
+{
+  "name": "openclaw-research-plugin",
+  "version": "0.1.0",
+  "description": "An OpenClaw plugin for automated computer science research and paper generation.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "paperflow": "dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "start": "node dist/index.js",
+    "cli": "node dist/src/cli.js"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "research",
+    "automation",
+    "latex"
+  ],
+  "openclaw": {
+    "id": "openclaw-research-plugin",
+    "extensions": [
+      "./dist/src/index.js"
+    ]
+  },
+  "author": "xsuper",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.0.0",
+    "dotenv": "^17.4.0",
+    "yaml": "^2.3.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^5.59.0",
+    "@typescript-eslint/parser": "^5.59.0",
+    "eslint": "^8.40.0",
+    "jest": "^29.5.0",
+    "openclaw": "^2026.4.2",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,233 @@
+
+\documentclass[border=8pt, multi, tikz]{standalone} 
+\usepackage{import}
+\subimport{PlotNeuralNet/layers/}{init}
+\usetikzlibrary{positioning}
+\usetikzlibrary{3d} %for including external image 
+
+\def\ConvColor{rgb:yellow,5;red,2.5;white,5}
+\def\ConvReluColor{rgb:yellow,5;red,5;white,5}
+\def\PoolColor{rgb:red,1;black,0.3}
+\def\UnpoolColor{rgb:blue,2;green,1;black,0.3}
+\def\FcColor{rgb:blue,5;red,2.5;white,5}
+\def\FcReluColor{rgb:blue,5;red,5;white,4}
+\def\SoftmaxColor{rgb:magenta,5;black,7}   
+\def\SumColor{rgb:blue,5;green,15}
+
+\newcommand{\copymidarrow}{\tikz \draw[-Stealth,line width=0.8mm,draw={rgb:blue,4;red,1;green,1;black,3}] (-0.3,0) -- ++(0.3,0);}
+
+\begin{document}
+\begin{tikzpicture}
+\tikzstyle{connection}=[ultra thick,every node/.style={sloped,allow upside down},draw=\edgecolor,opacity=0.7]
+\tikzstyle{copyconnection}=[ultra thick,every node/.style={sloped,allow upside down},draw={rgb:blue,4;red,1;green,1;black,3},opacity=0.7]
+
+\node[canvas is zy plane at x=0] (temp) at (-3,0,0) {\includegraphics[width=8cm,height=8cm]{PlotNeuralNet/examples/fcn8s/cats.jpg}};
+
+\pic[shift={(0,0,0)}] at (0,0,0) 
+    {Box={
+        name=conv1,
+        caption=Conv,
+        xlabel={{64, }},
+        zlabel=640,
+        fill=\ConvColor,
+        height=64,
+        width=2,
+        depth=64
+        }
+    };
+
+\pic[shift={ (0,0,0) }] at (conv1-east) 
+    {Box={
+        name=pool1,
+        caption= ,
+        fill=\PoolColor,
+        opacity=0.5,
+        height=32,
+        width=1,
+        depth=32
+        }
+    };
+
+\pic[shift={(1.5,0,0)}] at (pool1-east) 
+    {Box={
+        name=p3,
+        caption=P3 (C2f),
+        xlabel={{128, }},
+        zlabel=320,
+        fill=\ConvColor,
+        height=32,
+        width=4,
+        depth=32
+        }
+    };
+
+\draw [connection]  (pool1-east)    -- node {\midarrow} (p3-west);
+
+\pic[shift={ (0,0,0) }] at (p3-east) 
+    {Box={
+        name=pool2,
+        caption= ,
+        fill=\PoolColor,
+        opacity=0.5,
+        height=32,
+        width=1,
+        depth=32
+        }
+    };
+
+\pic[shift={(1.5,0,0)}] at (pool2-east) 
+    {Box={
+        name=p4,
+        caption=P4 (C2f),
+        xlabel={{256, }},
+        zlabel=160,
+        fill=\ConvColor,
+        height=16,
+        width=8,
+        depth=16
+        }
+    };
+
+\draw [connection]  (pool2-east)    -- node {\midarrow} (p4-west);
+
+\pic[shift={ (0,0,0) }] at (p4-east) 
+    {Box={
+        name=pool3,
+        caption= ,
+        fill=\PoolColor,
+        opacity=0.5,
+        height=32,
+        width=1,
+        depth=32
+        }
+    };
+
+\pic[shift={(1.5,0,0)}] at (pool3-east) 
+    {Box={
+        name=p5,
+        caption=P5 (C2f),
+        xlabel={{512, }},
+        zlabel=80,
+        fill=\ConvColor,
+        height=8,
+        width=16,
+        depth=8
+        }
+    };
+
+\draw [connection]  (pool3-east)    -- node {\midarrow} (p5-west);
+
+\pic[shift={(1.0,0,0)}] at (p5-east) 
+    {Box={
+        name=sppf,
+        caption=SPPF,
+        xlabel={{512, }},
+        zlabel=80,
+        fill=\ConvColor,
+        height=8,
+        width=16,
+        depth=8
+        }
+    };
+
+\draw [connection]  (p5-east)    -- node {\midarrow} (sppf-west);
+
+\pic[shift={(3.5,0,0)}] at (sppf-east) 
+    {Box={
+        name=head_p5,
+        caption=Head P5,
+        xlabel={{1024, }},
+        zlabel=20,
+        fill=\ConvColor,
+        height=4,
+        width=32,
+        depth=4
+        }
+    };
+
+\pic[shift={(1.5,0,0)}] at (head_p5-east) 
+    {Box={
+        name=out_p5,
+        caption=Det 20x20,
+        xlabel={{" ","dummy"}},
+        zlabel=84,
+        fill=\SoftmaxColor,
+        opacity=0.8,
+        height=3,
+        width=1.5,
+        depth=25
+        }
+    };
+
+\draw [connection]  (head_p5-east)    -- node {\midarrow} (out_p5-west);
+
+\pic[shift={(0,-8,0)}] at (head_p5-west) 
+    {Box={
+        name=head_p4,
+        caption=Head P4,
+        xlabel={{512, }},
+        zlabel=40,
+        fill=\ConvColor,
+        height=8,
+        width=16,
+        depth=8
+        }
+    };
+
+\pic[shift={(1.5,0,0)}] at (head_p4-east) 
+    {Box={
+        name=out_p4,
+        caption=Det 40x40,
+        xlabel={{" ","dummy"}},
+        zlabel=84,
+        fill=\SoftmaxColor,
+        opacity=0.8,
+        height=3,
+        width=1.5,
+        depth=25
+        }
+    };
+
+\draw [connection]  (head_p4-east)    -- node {\midarrow} (out_p4-west);
+
+\pic[shift={(0,-8,0)}] at (head_p4-west) 
+    {Box={
+        name=head_p3,
+        caption=Head P3,
+        xlabel={{256, }},
+        zlabel=80,
+        fill=\ConvColor,
+        height=16,
+        width=8,
+        depth=16
+        }
+    };
+
+\pic[shift={(1.5,0,0)}] at (head_p3-east) 
+    {Box={
+        name=out_p3,
+        caption=Det 80x80,
+        xlabel={{" ","dummy"}},
+        zlabel=84,
+        fill=\SoftmaxColor,
+        opacity=0.8,
+        height=3,
+        width=1.5,
+        depth=25
+        }
+    };
+
+\draw [connection]  (head_p3-east)    -- node {\midarrow} (out_p3-west);
+
+\draw [connection]  (sppf-east)    -- node {\midarrow} (head_p5-west);
+
+\draw [connection]  (p4-east)    -- node {\midarrow} (head_p4-west);
+
+\draw [connection]  (p3-east)    -- node {\midarrow} (head_p3-west);
+
+\draw [connection]  (sppf-east)    -- node {\midarrow} (head_p4-west);
+
+\draw [connection]  (head_p4-east)    -- node {\midarrow} (head_p3-west);
+
+\end{tikzpicture}
+\end{document}

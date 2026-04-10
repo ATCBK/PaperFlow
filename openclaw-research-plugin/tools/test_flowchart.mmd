@@ -1,0 +1,6 @@
+graph TD;
+    A[Baseline: ResNet50] -->|Add CBAM| B(ResNet50 + CBAM)
+    A -->|Add KD| C(ResNet50 + KD)
+    B -->|Combine| D{Final Method}
+    C -->|Combine| D
+    D --> E[Evaluate on Test Set]

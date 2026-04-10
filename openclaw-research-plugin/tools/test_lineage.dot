@@ -1,0 +1,12 @@
+digraph G {
+    node [shape=box, style=filled, fontname="Helvetica"];
+    
+    Exp01 [label="Baseline\nAcc: 85.0%", fillcolor="lightgrey"];
+    Exp02 [label="Baseline + CBAM\nAcc: 86.5%", fillcolor="palegreen"];
+    Exp03 [label="Baseline + KD\nAcc: 84.8%", fillcolor="lightpink"];
+    Exp04 [label="Baseline + CBAM + KD\nAcc: 87.2%", fillcolor="palegreen"];
+
+    Exp01 -> Exp02 [label="+1.5%", fontcolor="darkgreen", color="darkgreen"];
+    Exp01 -> Exp03 [label="-0.2%", fontcolor="red", color="red"];
+    Exp02 -> Exp04 [label="+0.7%", fontcolor="darkgreen", color="darkgreen"];
+}

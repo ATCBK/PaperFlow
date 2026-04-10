@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Agent Activity Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #569cd6;
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .log-container {
+            background-color: #252526;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            height: 60vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+        .log-entry {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #2d2d30;
+            border-left: 4px solid #007acc;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .agent-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #444;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+        .log-content {
+            flex-grow: 1;
+        }
+        .log-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .agent-name {
+            font-weight: bold;
+            color: #4ec9b0;
+            margin-right: 10px;
+        }
+        .timestamp {
+            color: #858585;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .stage {
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 10px;
+            font-size: 11px;
+            display: inline-block;
+        }
+        .message {
+            color: #cecece;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+        
+        /* Chat Box */
+        .chat-container {
+            background-color: #252526;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex-grow: 1;
+            background-color: #3c3c3c;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        .agent-select {
+            background-color: #3c3c3c;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .send-btn {
+            background-color: #007acc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .send-btn:hover {
+            background-color: #005999;
+        }
+
+        /* Stage Colors */
+        .stage.INIT { background-color: #1e4620; color: #4ec9b0; border: 1px solid #4ec9b0; }
+        .stage.INGEST_DATA { background-color: #3b2e58; color: #c586c0; border: 1px solid #c586c0; }
+        .stage.LITERATURE { background-color: #4d4d4d; color: #dcdcaa; border: 1px solid #dcdcaa; }
+        .stage.PLANNING { background-color: #512b18; color: #ce9178; border: 1px solid #ce9178; }
+        .stage.EXECUTION { background-color: #401010; color: #f44336; border: 1px solid #f44336; }
+        .stage.ANALYZE { background-color: #183e5a; color: #9cdcfe; border: 1px solid #9cdcfe; }
+        .stage.WRITING { background-color: #2b183a; color: #c586c0; border: 1px solid #c586c0; }
+        .stage.USER_INPUT { background-color: #0e4c63; color: #569cd6; border: 1px solid #569cd6; }
+        .stage.INFO { background-color: #333; color: #ccc; border: 1px solid #555; }
+        
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .project-input {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .refresh-btn {
+            background-color: #007acc;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .refresh-btn:hover {
+            background-color: #005999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 OpenClaw Multi-Agent Action Dashboard</h1>
+    
+    <div class="header-controls">
+        <div>
+            <label for="projectId">Project ID: </label>
+            <input type="text" id="projectId" class="project-input" value="yolov8-final-strict-test">
+            <button class="refresh-btn" onclick="fetchLogs()">Load/Refresh</button>
+        </div>
+        <div style="color: #4ec9b0; font-size: 14px;">
+            <span id="status">Auto-refreshing every 3s...</span>
+        </div>
+    </div>
+
+    <div class="log-container" id="logContainer">
+        <!-- Logs will be injected here -->
+        <div style="text-align: center; color: #888; margin-top: 50px;">Waiting for agent activities...</div>
+    </div>
+
+    <div class="chat-container">
+        <select id="targetAgent" class="agent-select">
+            <option value="ALL">All Agents</option>
+            <option value="LiteratureScout">Literature Scout</option>
+            <option value="ExperimentPlanner">Experiment Planner</option>
+            <option value="SelfCritic">Self Critic</option>
+            <option value="WritingOrchestrator">Writing Orchestrator</option>
+        </select>
+        <input type="text" id="chatInput" class="chat-input" placeholder="Type a hint or prompt to guide the agents (e.g., 'Try adding Focal Loss')..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="sendMessage()">Send Hint</button>
+    </div>
+</div>
+
+<script>
+    // Avatar color generator based on string
+    function stringToColor(str) {
+        if (str === 'Human') return '#007acc';
+        if (str === 'System') return '#555555';
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const h = hash % 360;
+        return `hsl(${h}, 70%, 40%)`;
+    }
+
+    async function fetchLogs() {
+        const projectId = document.getElementById('projectId').value;
+        const container = document.getElementById('logContainer');
+        
+        try {
+            const response = await fetch(`/api/logs?projectId=${encodeURIComponent(projectId)}`);
+            const data = await response.json();
+            
+            if (data.status === 'success' && data.logs.length > 0) {
+                // Only update if there's new data to avoid flickering
+                const currentCount = container.children.length;
+                if (currentCount === data.logs.length && container.innerHTML.indexOf('Waiting') === -1) {
+                    return; 
+                }
+
+                container.innerHTML = '';
+                data.logs.forEach(log => {
+                    const entry = document.createElement('div');
+                    entry.className = 'log-entry';
+                    
+                    const stageClass = log.stage ? log.stage.replace(/[^a-zA-Z0-9_]/g, '') : 'INFO';
+                    const agentName = log.agent || 'System';
+                    const avatarColor = stringToColor(agentName);
+                    const avatarInitial = agentName.substring(0, 2).toUpperCase();
+                    
+                    entry.innerHTML = `
+                        <div class="agent-avatar" style="background-color: ${avatarColor}">${avatarInitial}</div>
+                        <div class="log-content">
+                            <div class="log-header">
+                                <span class="agent-name">${agentName}</span>
+                                <span class="stage ${stageClass}">${log.stage || 'INFO'}</span>
+                                <span class="timestamp">${log.timestamp || new Date().toLocaleTimeString()}</span>
+                            </div>
+                            <div class="message">${log.message}</div>
+                        </div>
+                    `;
+                    container.appendChild(entry);
+                });
+                
+                // Auto-scroll to bottom
+                container.scrollTop = container.scrollHeight;
+            } else if (data.status === 'error') {
+                if (container.children.length === 1 && container.children[0].tagName === 'DIV') {
+                     container.innerHTML = `<div style="text-align: center; color: #f44336; margin-top: 50px;">${data.message}</div>`;
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching logs:', error);
+        }
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const targetAgent = document.getElementById('targetAgent').value;
+        const projectId = document.getElementById('projectId').value;
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        input.disabled = true;
+        
+        try {
+            await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ projectId, message, targetAgent })
+            });
+            input.value = '';
+            fetchLogs(); // Refresh immediately
+        } catch (e) {
+            alert('Failed to send message.');
+        } finally {
+            input.disabled = false;
+            input.focus();
+        }
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    // Initial fetch
+    fetchLogs();
+    
+    // Auto refresh every 3 seconds
+    setInterval(fetchLogs, 3000);
+</script>
+
+</body>
+</html>
