@@ -1,0 +1,12 @@
+# Experiment Policy Configuration
+policy:
+  max_baselines: 3
+  max_module_combinations: 5
+  max_runs_per_stage: 10
+  mandatory_experiments:
+    - baseline_comparison
+    - ablation_study
+  auto_stop:
+    on_oom: true
+    on_divergence: true
+    max_failures: 3

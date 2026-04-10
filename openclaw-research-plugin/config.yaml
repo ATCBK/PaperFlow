@@ -1,0 +1,20 @@
+llm:
+  api_url: https://api.modelverse.cn/v1/chat/completions
+  model_path: gpt-5.3-codex
+  model_name: gpt-5.3-codex
+vlm:
+  api_url: https://api.modelverse.cn/v1/chat/completions
+  model_name: MiniMax-M2.5
+environment:
+  conda_env: vllm-cu130
+  sudo_pass_path: sudo_pass.txt
+  skip_env_install: true
+experiment_policy:
+  min_runs: 20
+  min_paper_pages: 8
+  require_visualizations: true
+  min_visualizations: 10
+  min_tables: 10
+  min_citations: 20
+project:
+  workspace_dir: /home/xsuper/xueshu/openclaw-research-plugin/example/workspace

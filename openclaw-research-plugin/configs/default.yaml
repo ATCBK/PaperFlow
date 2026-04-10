@@ -1,0 +1,15 @@
+# Default Research Plugin Configuration
+version: 1.0
+logging:
+  level: INFO
+  log_dir: logs/
+orchestration:
+  auto_proceed: false # Require user confirmation before moving to the next stage
+  max_retries: 3
+  timeout_minutes: 120
+dataset:
+  supported_formats: ["csv", "json", "images"]
+  max_size_gb: 10
+execution:
+  default_runner: "local" # options: local, docker, slurm
+  max_concurrent_jobs: 2
